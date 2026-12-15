@@ -51,6 +51,30 @@ function showDiscussion(active){
   Object.assign(script.dataset,{repo:'eddihyun/eddihyun.github.io',repoId:'R_kgDOWUyKXQ',category:'Announcements',categoryId:'DIC_kwDOWUyKXc4DNkPp',mapping:'specific',term:active.id,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'light',lang:'ko'})
   box.append(script)
 }
-function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);showDiscussion(active);window.scrollTo(0,0)}
+
+// Count only known public views. Never send search terms or sign-in parameters.
+const pendingViews=[]
+let lastView
+window.goatcounter={no_onload:true}
+function flushViews(){
+  if(typeof window.goatcounter?.count!=='function')return
+  while(pendingViews.length)window.goatcounter.count(pendingViews.shift())
+}
+function trackView(active){
+  const path=active.id==='home'?'/':'/#'+active.id
+  if(path===lastView)return
+  lastView=path
+  pendingViews.push({path,title:document.title})
+  flushViews()
+}
+if(location.hostname==='eddihyun.github.io'){
+  const analytics=document.createElement('script')
+  analytics.dataset.goatcounter='https://eddihyun.goatcounter.com/count'
+  analytics.src='https://gc.zgo.at/count.js'
+  analytics.async=true
+  analytics.onload=flushViews
+  document.head.append(analytics)
+}
+function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);showDiscussion(active);if(location.hostname==='eddihyun.github.io')trackView(active);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route()
 </script></body></html>
