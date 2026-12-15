@@ -32,6 +32,20 @@ function filter(){let count=0;rows.forEach((r,i)=>{r.hidden=!!((category&&r.data
 buttons.forEach((b,i)=>b.onclick=()=>{category=i;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));filter()})
 find.onclick=()=>{const home=document.querySelector('#home');input.hidden=!home.hidden&&!input.hidden;find.setAttribute('aria-expanded',String(!input.hidden));if(home.hidden){location.hash='home';route()}input.value='';filter();if(!input.hidden)input.focus()}
 input.oninput=filter
-function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);window.scrollTo(0,0)}
+
+bodies.forEach((article,i)=>{
+  const text=article.innerText || article.textContent
+  const minutes=Math.max(1,Math.ceil((text.match(/[가-힣一-龥]/g)||[]).length/500+(text.match(/[a-zA-Z0-9]+/g)||[]).length/220))
+  for(const parent of [rows[i],article])parent.querySelector('.meta').append('　·　약 '+minutes+'분')
+})
+function showDiscussion(active){
+  document.querySelector('#discussion')?.remove()
+  if(!bodies.includes(active))return
+  const box=document.createElement('div');box.id='discussion';box.className='giscus';box.style.margin='48px 0 32px';active.lastElementChild.before(box)
+  const script=document.createElement('script');script.src='https://giscus.app/client.js';script.async=true;script.crossOrigin='anonymous'
+  Object.assign(script.dataset,{repo:'eddihyun/eddihyun.github.io',repoId:'R_kgDOWUyKXQ',category:'Announcements',categoryId:'DIC_kwDOWUyKXc4DNkPp',mapping:'specific',term:active.id,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'light',lang:'ko'})
+  box.append(script)
+}
+function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);showDiscussion(active);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route()
 </script></body></html>
