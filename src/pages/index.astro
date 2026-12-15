@@ -38,9 +38,14 @@ bodies.forEach((article,i)=>{
   const minutes=Math.max(1,Math.ceil((text.match(/[가-힣一-龥]/g)||[]).length/500+(text.match(/[a-zA-Z0-9]+/g)||[]).length/220))
   for(const parent of [rows[i],article])parent.querySelector('.meta').append('　·　약 '+minutes+'분')
 })
+if(location.hash==='#discussion'){
+  const saved=sessionStorage.getItem('article-return')
+  if(bodies.some(b=>b.id===saved))history.replaceState(null,'',location.pathname+location.search+'#'+saved)
+}
 function showDiscussion(active){
   document.querySelector('#discussion')?.remove()
   if(!bodies.includes(active))return
+  sessionStorage.setItem('article-return',active.id)
   const box=document.createElement('div');box.id='discussion';box.className='giscus';box.style.margin='48px 0 32px';active.lastElementChild.before(box)
   const script=document.createElement('script');script.src='https://giscus.app/client.js';script.async=true;script.crossOrigin='anonymous'
   Object.assign(script.dataset,{repo:'eddihyun/eddihyun.github.io',repoId:'R_kgDOWUyKXQ',category:'Announcements',categoryId:'DIC_kwDOWUyKXc4DNkPp',mapping:'specific',term:active.id,strict:'1',reactionsEnabled:'1',emitMetadata:'0',inputPosition:'top',theme:'light',lang:'ko'})
