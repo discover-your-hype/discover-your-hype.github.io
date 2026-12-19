@@ -53,7 +53,7 @@ function trackView(active){
   pendingViews.push({path,title:document.title})
   flushViews()
 }
-if(location.hostname==='eddihyun.github.io'){
+if(location.hostname==='discover-your-hype.github.io'){
   const analytics=document.createElement('script')
   analytics.dataset.goatcounter='https://eddihyun.goatcounter.com/count'
   analytics.src='https://gc.zgo.at/count.js'
@@ -61,6 +61,6 @@ if(location.hostname==='eddihyun.github.io'){
   analytics.onload=flushViews
   document.head.append(analytics)
 }
-function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);if(location.hostname==='eddihyun.github.io')trackView(active);window.scrollTo(0,0)}
+function route(){const views=[...document.querySelectorAll('main>section,main>article')],active=views.find(v=>v.id===decodeURIComponent(location.hash.slice(1)))||views[0];views.forEach(v=>v.hidden=v!==active);document.title=(active===views[0]?'discover your hype.':active.querySelector('h2').textContent);if(location.hostname==='discover-your-hype.github.io')trackView(active);window.scrollTo(0,0)}
 window.addEventListener('hashchange',route);route()
 </script></body></html>
