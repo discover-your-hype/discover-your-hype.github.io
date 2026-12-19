@@ -1,6 +1,6 @@
 # discover your hype.
 
-[블로그 열기](https://eddihyun.github.io/) · [새 글 작성](https://github.com/eddihyun/eddihyun.github.io/new/main?filename=src/posts/my-first-post.md) · [배포 상태](https://github.com/eddihyun/eddihyun.github.io/actions)
+[블로그 열기](https://discover-your-hype.github.io/) · [새 글 작성](https://github.com/discover-your-hype/discover-your-hype.github.io/new/main?filename=src/posts/my-first-post.md) · [배포 상태](https://github.com/discover-your-hype/discover-your-hype.github.io/actions)
 
 ## 글 쓰기
 
@@ -26,4 +26,4 @@ date: "2026-12-16"
 
 ## 디자인과 소개
 
-[화면 편집](https://github.com/eddihyun/eddihyun.github.io/edit/main/src/pages/index.astro)에서 소개 문구와 스타일을 수정합니다. 로컬에서는 Node.js 24에서 `npm ci` 후 `npm run dev`로 확인할 수 있습니다.
+[화면 편집](https://github.com/discover-your-hype/discover-your-hype.github.io/edit/main/src/pages/index.astro)에서 소개 문구와 스타일을 수정합니다. 로컬에서는 Node.js 24에서 `npm ci` 후 `npm run dev`로 확인할 수 있습니다.
